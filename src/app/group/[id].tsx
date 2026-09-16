@@ -120,7 +120,7 @@ const GroupDisplay = () => {
 
     useFocusEffect(
         useCallback(() => {
-            refetch();
+            void refetch();
         }, [refetch])
     );
 
@@ -260,7 +260,10 @@ const GroupDisplay = () => {
     }, [group, searchMembers]);
 
     const attendingEvents = useMemo(() =>
-        group?.events?.filter(e => e.myRsvp === Rsvp.attending) ?? [], [group]);
+        group?.events?.filter(e => [Rsvp.attending, Rsvp.maybe].includes(e.myRsvp!)) ?? [], [group]);
+
+    const allAttendingEvents = useMemo(() =>
+        allEvents.filter(e => [Rsvp.attending, Rsvp.maybe].includes(e.myRsvp!)), [allEvents]);
 
     const pendingInvitations = useMemo(() =>
         allEvents.filter(e => e.myRsvp === Rsvp.pending), [allEvents]);
@@ -822,11 +825,11 @@ const GroupDisplay = () => {
                     <View style={styles.modalOverlay}>
                         <TouchableWithoutFeedback>
                             <View style={styles.modalContent}>
-                                <Text style={styles.modalTitle}>All Events</Text>
+                                <Text style={styles.modalTitle}>Events & Invitations</Text>
                                 <Text style={styles.modalSectionLabel}>All events</Text>
                                 <ScrollView
                                     style={styles.eventsList}
-                                    scrollEnabled={allEvents?.length > 3}
+                                    scrollEnabled={allAttendingEvents?.length > 3}
                                     nestedScrollEnabled
                                 >
                                     {allEvents?.map(renderEventCard)}
