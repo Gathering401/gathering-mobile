@@ -12,6 +12,7 @@ import {styles} from "../styles/layout";
 import {HeaderMenu} from "../components/HeaderMenu";
 import {GatheringGroup} from "../constants/GatheringGroup";
 import {NotificationBehavior} from "expo-notifications";
+import {NotificationBell} from "../components/NotificationBell";
 
 const queryClient = new QueryClient();
 
@@ -247,39 +248,40 @@ function RootLayoutNav() {
                         title: activeTab === 'profile' ? 'Profile' : activeTab === 'groups' ? 'Groups' : 'Gathering',
                         headerRight: () => {
                             if (activeTab === 'index') {
-                                if (creatableGroups.length === 0) {
-                                    return null;
-                                }
-
                                 return (
-                                    <TouchableOpacity
-                                        onPress={() => router.push('/new-event')}
-                                        style={styles.newEvent}
-                                    >
-                                        <Ionicons name="add" size={20} color={colors.terracotta.primary}/>
-                                    </TouchableOpacity>
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <NotificationBell token={token} />
+                                        {creatableGroups.length > 0 && (
+                                            <TouchableOpacity onPress={() => router.push('/new-event')} style={styles.newEvent}>
+                                                <Ionicons name="add" size={20} color={colors.terracotta.primary} />
+                                            </TouchableOpacity>
+                                        )}
+                                    </View>
                                 );
                             }
 
                             if (activeTab === 'groups') {
                                 return (
-                                    <TouchableOpacity
-                                        onPress={() => router.push('/new-group')}
-                                        style={styles.newEvent}
-                                    >
-                                        <Ionicons name="add" size={20} color={colors.terracotta.primary}/>
-                                    </TouchableOpacity>
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <NotificationBell token={token} />
+                                        <TouchableOpacity onPress={() => router.push('/new-group')} style={styles.newEvent}>
+                                            <Ionicons name="add" size={20} color={colors.terracotta.primary} />
+                                        </TouchableOpacity>
+                                    </View>
                                 );
                             }
 
                             if (activeTab === 'profile') {
                                 return (
-                                    <HeaderMenu
-                                        items={[
-                                            {key: 'edit', title: 'Edit Account', onSelect: handleEditAccount},
-                                            {key: 'logout', title: 'Logout', destructive: true, onSelect: handleLogout},
-                                        ]}
-                                    />
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <NotificationBell token={token} />
+                                        <HeaderMenu
+                                            items={[
+                                                { key: 'edit', title: 'Edit Account', onSelect: handleEditAccount },
+                                                { key: 'logout', title: 'Logout', destructive: true, onSelect: handleLogout },
+                                            ]}
+                                        />
+                                    </View>
                                 );
                             }
 
