@@ -76,6 +76,11 @@ const LogIn = () => {
                                     style={styles.input}
                                     placeholder="Username"
                                     autoCapitalize="none"
+                                    autoCorrect={false}
+                                    spellCheck={false}
+                                    keyboardType="visible-password"
+                                    autoComplete="username"
+                                    textContentType="username"
                                     value={value}
                                     onChangeText={onChange}
                                 />
